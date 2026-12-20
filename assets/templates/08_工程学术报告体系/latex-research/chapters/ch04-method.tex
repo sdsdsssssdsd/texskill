@@ -1,0 +1,15 @@
+\chapter{方法与设计}\label{ch:method}
+
+方法由三个部件组成：稀疏打分、稠密打分与秩级融合，重排作为可选的最后一步。两路得分的融合见式~\eqref{eq:score}，权重 \(\alpha\) 控制稀疏与稠密打分的相对贡献；名次融合见式~\eqref{eq:rrf}，其中 \(k\) 为平滑常数，\(r_i(d)\) 是文档 \(d\) 在第 \(i\) 路排名的名次\cite{cormack2009rrf}。
+
+\begin{equation}\label{eq:score}
+s(q,d) = \alpha \cdot s_{\mathrm{sparse}}(q,d) + (1-\alpha)\cdot s_{\mathrm{dense}}(q,d)
+\end{equation}
+
+\begin{equation}\label{eq:rrf}
+\mathrm{RRF}(d) = \sum_{i=1}^{2} \frac{1}{k + r_i(d)}
+\end{equation}
+
+四组配置依次为：仅稀疏（BM25）、仅稠密、稀疏与稠密秩级融合、以及融合后加交叉编码器重排\cite{nogueira2019rerank}。前三种配置的差异构成成分消融，用于判断每一成分的边际贡献；重排配置用于检验在质量提升的同时是否满足延迟与成本约束。
+
+设计上的关键取舍是：把质量、延迟与成本放在同一张预注册判据表里，而不是先看结果再决定报告什么。这样，即使重排的延迟超限，结论仍可写成"质量提升但代价不满足约束"，避免只报喜不报忧。符号说明与单位约定见附录~\ref{app:notation}。

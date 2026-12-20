@@ -1,0 +1,63 @@
+% !TEX program = xelatex
+%  lists-demo.tex —— 列表与编号四种示范（五级编号 / 中文编号 / 圈号 / 接续）
+%  2026-11-18 重建，已实测 xelatex exit 0。
+\documentclass[UTF8,zihao=-4]{ctexart}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{circledsteps}
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+% ---- 列表：五级编号一次设好（见 references/lists.md §4.1）----
+\usepackage{enumitem}
+\setlistdepth{9}
+\renewlist{enumerate}{enumerate}{5}
+\setlist[enumerate,1]{label=\textbf{(\arabic*)}, wide=\parindent, nosep}
+\setlist[enumerate,2]{label=\textbf{\Alph*.},   wide=\parindent, nosep}
+\setlist[enumerate,3]{label=\textbf{\alph*.},   wide=\parindent, nosep}
+\setlist[enumerate,4]{label=\textbf{\Roman*.},  wide=\parindent, nosep}
+\setlist[enumerate,5]{label=\textbf{\roman*.},  wide=\parindent, nosep}
+\newlist{zhlist}{enumerate}{2}
+\setlist[zhlist,1]{label=\chinese{zhlisti}、,    wide=\parindent, nosep}
+\setlist[zhlist,2]{label=（\chinese{zhlistii}）, wide=\parindent, nosep}
+
+
+\begin{document}
+\section{五级编号}
+\begin{enumerate}
+  \item 第一级
+  \begin{enumerate}
+    \item 第二级
+    \begin{enumerate}
+      \item 第三级
+      \begin{enumerate}
+        \item 第四级
+        \begin{enumerate}
+          \item 第五级
+        \end{enumerate}
+      \end{enumerate}
+    \end{enumerate}
+  \end{enumerate}
+\end{enumerate}
+
+\section{中文编号（一、（一））}
+\begin{zhlist}
+  \item 一级条目
+  \begin{zhlist}
+    \item 二级条目
+  \end{zhlist}
+\end{zhlist}
+
+\section{圈号}
+\Circled{1} 第一项\qquad \Circled{2} 第二项\qquad \Circled{11} 第十一项
+
+\section{接续编号：用 resume，不要 start=}
+\begin{enumerate}
+  \item 第一条
+  \item 第二条
+\end{enumerate}
+正文隔一段。
+\begin{enumerate}[resume]
+  \item 第三条（自动接 3）
+\end{enumerate}
+
+\end{document}

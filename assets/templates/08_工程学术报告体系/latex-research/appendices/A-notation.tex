@@ -1,0 +1,17 @@
+\chapter{符号与术语}\label{app:notation}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tblr}{colspec={X[0.8,c]X[3.0,l]},colsep=6pt,rowsep=4pt,row{1}={font=\bfseries}}
+\toprule
+符号 & 含义 \\
+\midrule
+\(q\) & 查询 \\
+\(d\) & 文档 \\
+\(\alpha\) & 稀疏与稠密打分的融合权重 \\
+\(k\) & 倒数排名融合的平滑常数 \\
+\(r_i(d)\) & 文档 \(d\) 在第 \(i\) 路排名中的名次 \\
+\bottomrule
+\end{tblr}
+\end{adjustbox}
+
+术语约定：Recall@5、nDCG@5、MRR 与 P95 延迟分别代表前五命中率、折损累计增益、首个命中名次倒数的均值与延迟的 95 分位；"融合配置"指 BM25 与稠密检索经倒数排名融合，不含重排。

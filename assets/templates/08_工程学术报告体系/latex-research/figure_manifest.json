@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-18T17:24:22.765014+00:00",
+  "latex_dir": ".",
+  "count": 1,
+  "figures": [
+    {
+      "label": "fig:results",
+      "caption": "四组配置的 Recall@5 演示对比（合成样例数据）",
+      "path": "figures/example-figure.pdf",
+      "sha256": "999f83e7ded756ca0a164fcf6c30c7558c9d7ef18ccf247ffb543624329b0093",
+      "bytes": 14236,
+      "format": "pdf"
+    }
+  ]
+}

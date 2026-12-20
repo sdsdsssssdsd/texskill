@@ -1,0 +1,28 @@
+% cover.tex · 纯文字封面（通用版）
+% 想换成品图片封面：把 figures/cover.pdf 放进来，改成
+%   \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{figures/cover.pdf}
+\begin{titlepage}
+	\thispagestyle{empty}
+	\centering
+	\vspace*{3.2cm}
+
+	{\heiti\fontsize{15pt}{20pt}\selectfont 【项目名称 / 竞赛名称】\par}
+	\vspace{1.6cm}
+
+	{\heiti\fontsize{26pt}{34pt}\selectfont 报告主标题\par}
+	\vspace{0.6cm}
+	{\heiti\fontsize{16pt}{22pt}\selectfont ——副标题：一句话说清研究对象与结论方向\par}
+
+	\vspace{3.4cm}
+	{\songti\fontsize{14pt}{20pt}\selectfont
+	\begin{tabular}{rl}
+		参赛/送审单位： & 【学校 / 学院】 \\
+		团队/作者：     & 【姓名，姓名，姓名】 \\
+		指导教师：      & 【姓名】 \\
+		完成日期：      & 【2027 年 X 月】 \\
+	\end{tabular}\par}
+
+	\vfill
+	{\songti\fontsize{10.5pt}{14pt}\selectfont 本报告含数据清洗、统计分析与复现代码，代码见附录。\par}
+	\vspace{1cm}
+\end{titlepage}

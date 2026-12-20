@@ -1,0 +1,10 @@
+\chapter{模板使用说明}\label{app:usage}
+
+复制本目录作为新报告起点，修改 \texttt{metadata.tex} 的标题、编号、版本与作者，替换本文件与正文内容后运行 \texttt{latexmk}。本目录下执行：
+
+\begin{verbatim}
+latexmk -xelatex -interaction=nonstopmode \
+  -halt-on-error -file-line-error main.tex
+\end{verbatim}
+
+产物位于 \texttt{build/main.pdf}。正式项目须按《规范 09》的出版检查清单逐项验收；示例表、图、公式均带标签并在正文引用，可作为交叉引用写法的参照。

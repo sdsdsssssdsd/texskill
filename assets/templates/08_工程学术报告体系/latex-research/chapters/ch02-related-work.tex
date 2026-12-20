@@ -1,0 +1,12 @@
+\chapter{相关工作}\label{ch:related}
+
+稀疏检索方面，概率相关性框架给出了 BM25 一类打分函数的理论基础\cite{robertson2009bm25}；稠密检索方面，双塔编码器把查询与文档映射到向量空间后近邻搜索\cite{karpukhin2020dpr}；融合方面，倒数排名融合仅利用各路排名的名次即可稳健地合并结果\cite{cormack2009rrf}；重排方面，交叉编码器对候选段落逐一精排\cite{nogueira2019rerank}。表~\ref{tab:related} 给出这些路线在本模板中的定位对比。
+
+\begin{table}[htbp]
+\centering
+\caption{检索技术路线与本模板的对应关系（演示）}
+\label{tab:related}
+\input{tables/related-table}
+\end{table}
+
+与这些工作的关系是：模板不提出新算法，而是把方法来源、基线选择与证据登记固定为可检查的骨架，确保"引用支撑方法定位、数字支撑本文结论"两条线彼此独立。读者在填写相关工作时应说明继承了什么、差异在哪里、以及本项目的基线为何具有竞争力。

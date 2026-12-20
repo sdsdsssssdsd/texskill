@@ -1,0 +1,6 @@
+# latexmk 配置：XeLaTeX + BibTeX，产物在 build/main.pdf
+$pdf_mode = 5;
+$xelatex = 'xelatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$out_dir = 'build';
+$bibtex_use = 2;
+@default_files = ('main.tex');

@@ -1,0 +1,59 @@
+% ---------------------------------------------------------------
+% 工程学术报告模板（Standard）公共导言区：A4 / ctexrep / XeLaTeX
+% 与样例项目 preamble 同源；模板不依赖 HTML/浏览器链路。
+% ---------------------------------------------------------------
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.65cm,right=2.65cm,headheight=28pt,footskip=1.1cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{./}{../}{../../}}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array,booktabs,tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{adjustbox}
+\usepackage{caption}
+\captionsetup{font=small,labelsep=quad,skip=6pt}
+\usepackage[sort&compress]{gbt7714}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\hypersetup{
+  pdftitle={\ReportTitle},
+  pdfauthor={\ReportAuthor},
+  pdfsubject={\ReportSubject},
+  pdfkeywords={\ReportKeywordsZh},
+  pdfcreator={XeLaTeX},
+}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{3em}
+\linespread{1.25}
+\urlstyle{same}
+\renewcommand{\arraystretch}{1.12}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=2em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\ReportHeader}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{black}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\renewcommand{\chaptermark}[1]{\markboth{\ifnum\value{chapter}>0 第\thechapter 章\quad #1\else #1\fi}{}}
+
+\renewcommand{\bibname}{参考文献}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+% 行末标点不悬挂出版心（TEXSKILL check_margins 容差 1.5pt）
+\ctexset{punct=plain}

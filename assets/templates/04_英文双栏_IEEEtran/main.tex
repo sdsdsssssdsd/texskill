@@ -1,0 +1,75 @@
+% !TeX program = pdflatex
+% ============================================================
+% 模板 04 · 英文会议双栏（IEEEtran，conference 模式）
+% 编译：latexmk -pdf main.tex
+% 期刊模式：\documentclass[journal]{IEEEtran}
+% ============================================================
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+\begin{document}
+
+\title{Paper Title: A Concise and Specific Title}
+
+\author{\IEEEauthorblockN{First Author\IEEEauthorrefmark{1}, Second Author\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}School of Business, XX University\\ City, China \\ first.author@example.edu}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}Department of Statistics, YY University\\ City, China \\ second.author@example.edu}}
+
+\maketitle
+
+\begin{abstract}
+Summarize the problem, method, data, and the two or three main results in 150--200 words. Keep it self-contained and quantitative where possible.
+\end{abstract}
+
+\begin{IEEEkeywords}
+consumer research, survey design, structural equation modeling
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Use \cite{ref1} style citations. IEEEtran defaults to two columns; wide tables and figures need \texttt{table*} or \texttt{figure*}.
+
+\section{Method}
+\label{sec:method}
+
+Sample and measures go here. Model:
+\begin{equation}
+  Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i .
+  \label{eq:model}
+\end{equation}
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[htbp]
+  \caption{Main regression results}
+  \label{tab:reg}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    Variable & Model 1 & Model 2 \\
+    \midrule
+    Core predictor & 0.00*** & 0.00** \\
+                   & (0.00)  & (0.00) \\
+    \(R^2\)        & 0.00    & 0.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+State the contribution and the practical implication in two short paragraphs.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

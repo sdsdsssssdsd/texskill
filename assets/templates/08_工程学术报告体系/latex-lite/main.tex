@@ -1,0 +1,30 @@
+% !TeX program = xelatex
+% 工程学术报告模板（Lite）：轻量单章报告（8–12 页）的最小可编译骨架
+% 构建：latexmk   （见 latexmkrc，产物 build/main.pdf）
+\documentclass[UTF8,fontset=fandol,a4paper,12pt,openany]{ctexrep}
+\input{metadata}
+\input{preamble}
+
+\begin{document}
+\pagenumbering{roman}
+\input{frontmatter/titlepage}
+\input{frontmatter/abstract-zh}
+\clearpage
+\input{frontmatter/abstract-en}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\input{chapters/ch01-report}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{参考文献}
+\bibliography{bibliography/references}
+
+\clearpage
+\appendix
+\input{appendices/A-usage}
+
+\end{document}

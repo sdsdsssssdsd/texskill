@@ -1,0 +1,128 @@
+% !TeX program = xelatex
+% ============================================================
+% 模板 01 · 中文课程论文 / 小论文（ctexart + 国标参考文献）
+% 编译：latexmk -xelatex main.tex   （latexmk 会自动跑 bibtex）
+% 手动流程：xelatex -> bibtex -> xelatex -> xelatex
+% ============================================================
+\documentclass[12pt,a4paper]{ctexart}
+
+% ===== 元信息：只改这一段 =====
+\newcommand{\papertitle}{论文标题：把这里换成你的研究题目}
+\newcommand{\paperauthor}{张三}
+\newcommand{\paperaffil}{XX 大学\quad XX 学院}
+\newcommand{\paperdate}{2026 年 11 月}
+\newcommand{\paperkeywords}{关键词一；关键词二；关键词三；关键词四}
+
+% ===== 版式 =====
+\usepackage{geometry}
+\geometry{a4paper,top=2.54cm,bottom=2.54cm,left=3.17cm,right=3.17cm}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs,tabularray}
+\usepackage{caption}
+\captionsetup{font=small,labelsep=quad}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{gbt7714}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+\ctexset{
+  section/format={\heiti\zihao{-4}\raggedright},
+  subsection/format={\heiti\zihao{-4}\raggedright},
+  subsubsection/format={\heiti\zihao{5}\raggedright},
+}
+\linespread{1.25}
+\setlength{\parindent}{2em}
+
+\title{\heiti\zihao{3}\papertitle}
+\author{\paperauthor\\[4pt]\small\paperaffil}
+\date{\paperdate}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+摘要写四件事，一段 200--300 字，不出现图表号与文献号：
+（1）问题是什么，一句话点出研究对象与矛盾；
+（2）怎么做的，交代数据来源、样本量、核心方法；
+（3）发现了什么，按重要性列 2--3 条，带关键数字；
+（4）意味着什么，给出理论或实践含义。
+
+\vspace{0.5em}
+\noindent\textbf{关键词：}\paperkeywords
+\end{abstract}
+
+\section{引言}
+\label{sec:intro}
+
+写作顺序建议倒过来：先写结果，再写方法，最后写引言。
+引言回答三个问题——这个问题为什么重要（现实与文献两方面）、已有研究做到哪一步、本文补上哪一块。
+
+引用示例：国内学者较早讨论了该问题\cite{ref-cn-journal}，国外研究则更关注机制识别\cite{ref-en-journal}，教材层面的系统梳理见\cite{ref-book}。
+
+\section{研究设计与方法}
+\label{sec:method}
+
+\subsection{数据来源}
+说明抽样框、抽样方式、样本量与有效回收率；若使用二手数据，写清数据库版本与清洗规则。
+
+\subsection{变量与模型}
+核心解释变量与被解释变量的操作化定义见表~\ref{tab:vars}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{变量定义与测量}
+  \label{tab:vars}
+  \begin{tabular}{lll}
+    \toprule
+    变量类型 & 变量名 & 测量方式 \\
+    \midrule
+    因变量   & 购买意愿 & 3 题李克特 7 级均值 \\
+    自变量   & 感知价值 & 4 题李克特 7 级均值 \\
+    调节变量 & 价格敏感 & 单题 1--7 分 \\
+    控制变量 & 性别、年龄、月收入 & 分类变量 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+基准模型设定为
+\begin{equation}
+  Y_i = \beta_0 + \beta_1 X_i + \gamma' Z_i + \varepsilon_i ,
+  \label{eq:baseline}
+\end{equation}
+其中 $Z_i$ 为控制变量向量，$\varepsilon_i$ 为随机扰动项。
+
+\section{结果与分析}
+\label{sec:result}
+
+图~\ref{fig:framework} 给出分析框架，正式写作时替换为真实图形（PDF 矢量图最佳）。
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\begin{minipage}{0.62\textwidth}
+    \centering\vspace{2.2cm}
+    图占位：把 figures/framework.pdf 放进来，\\ 用 \texttt{\textbackslash includegraphics[width=0.8\textbackslash textwidth]\{framework.pdf\}} 替换本框
+    \vspace{2.2cm}
+  \end{minipage}}
+  \caption{研究框架示意图}
+  \label{fig:framework}
+\end{figure}
+
+回归结果按“系数 + 括号内标准误 + 显著性星号”报告，显著性水平注明 *** $p<0.01$、** $p<0.05$、* $p<0.1$。
+
+\section{讨论}
+\label{sec:discussion}
+
+讨论不是重复结果，而是回答：与已有文献一致在哪里、不一致在哪里、为什么；边界条件是什么；对谁有决策价值。
+
+\section{结论与局限}
+\label{sec:conclusion}
+
+三条结论对应三个研究问题，各一句；局限写抽样代表性、因果识别与测量误差，并说明不影响主结论的理由。
+
+% ===== 参考文献（GB/T 7714）=====
+% gbt7714 宏包已自动设置参考文献样式，不要再写 \bibliographystyle
+\bibliography{refs}
+
+\end{document}

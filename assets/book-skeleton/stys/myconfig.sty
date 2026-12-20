@@ -1,0 +1,42 @@
+%% stys/myconfig.sty —— 书籍工程的核心地基：所有 \usepackage 与全局样式都在这里
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stys/myconfig}[2026/11/18 Book config]
+
+\RequirePackage{geometry}
+\geometry{top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.5cm}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{tabularray}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+
+% 排版基线
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+% 节首段也缩进（ctex 默认不给）
+\RequirePackage{indentfirst}
+% 公式按章编号
+\numberwithin{equation}{chapter}
+% 表格续页中文化
+\DefTblrTemplate{conthead-text}{default}{（续）}
+\DefTblrTemplate{contfoot-text}{default}{续表见下页}
+
+% 页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small \thepage}
+\fancyhead[RE]{\small\leftmark}
+\fancyhead[LO]{\small\rightmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small \thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% 定理类环境
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[chapter]
+\newtheorem{example}{例}[chapter]
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[chapter]

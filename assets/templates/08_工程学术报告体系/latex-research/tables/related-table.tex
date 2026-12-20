@@ -1,0 +1,12 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tblr}{colspec={X[1.3,l]X[1.5,l]X[2.4,l]},colsep=6pt,rowsep=4pt,row{1}={font=\bfseries}}
+\toprule
+路线 & 代表工作 & 模板中的位置 \\
+\midrule
+稀疏检索 & BM25~\cite{robertson2009bm25} & 基线配置 \\
+稠密检索 & 双塔编码器~\cite{karpukhin2020dpr} & 第二路召回 \\
+秩级融合 & RRF~\cite{cormack2009rrf} & 融合配置 \\
+交叉重排 & BERT 重排~\cite{nogueira2019rerank} & 可选精排 \\
+\bottomrule
+\end{tblr}
+\end{adjustbox}

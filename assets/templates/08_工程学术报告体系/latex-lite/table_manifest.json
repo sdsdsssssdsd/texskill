@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-18T17:23:26.623332+00:00",
+  "latex_dir": ".",
+  "count": 1,
+  "tables": [
+    {
+      "label": "tab:lite",
+      "caption": "两组模板配置的演示指标（合成样例数据）",
+      "kind": "inline",
+      "path": "chapters/ch01-report.tex",
+      "line": 13,
+      "sha256": "320d4c88211aff959f0adc8ffad870c53d44049830e71d237b7f0161cc55448c",
+      "bytes": 1643
+    }
+  ]
+}

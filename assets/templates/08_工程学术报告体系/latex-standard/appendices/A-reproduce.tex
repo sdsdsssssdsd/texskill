@@ -1,0 +1,19 @@
+\chapter{复现步骤}\label{app:reproduce}
+
+在本目录下执行以下命令即可重建正式 PDF（XeLaTeX + BibTeX，产物位于 \texttt{build/main.pdf}）：
+
+\begin{verbatim}
+latexmk -xelatex -interaction=nonstopmode \
+  -halt-on-error -file-line-error main.tex
+\end{verbatim}
+
+模板配套的文件职责如下：
+\begin{itemize}
+  \item \texttt{metadata.tex}：保存可替换的项目元数据；
+  \item \texttt{preamble.tex}：保存版式宏包与页眉页脚；
+  \item \texttt{chapters/}：每章一个文件；
+  \item \texttt{tables/} 与 \texttt{figures/}：存放被 \verb|\input| 或 \verb|\includegraphics| 引用的表与图；
+  \item \texttt{bibliography/references.bib}：唯一文献库。
+\end{itemize}
+
+复现检查的最低要求：编译退出码为 0；日志中没有未定义引用与缺字；发布 PDF 的元数据表明由 XeLaTeX 生成。模板中的示例图与示例表为演示用合成数据，替换为真实项目内容时请同步更新 \texttt{metadata.tex} 的编号、版本与标题。

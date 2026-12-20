@@ -1,0 +1,45 @@
+% !TEX program = xelatex
+%=====================================================================
+%  thesis-preamble.tex —— 学位论文导言区（主文件与单章预览共用）
+%  2026-11-18 重建；已实测 xelatex 两遍 exit 0。
+%  注：学位论文必须用 book 类（\chapter 是一级）；用 ctexart 会把章变成节，标题对齐全错。
+%=====================================================================
+
+%  用法：先 \documentclass[UTF8,zihao=-4,a4paper,twoside,openany]{ctexbook}
+%        再 \input{thesis-preamble}（在 chapters/ 里就写 \input{../thesis-preamble}）
+%        \documentclass 由调用方负责，本文件不得出现。
+%=====================================================================
+
+\usepackage{geometry}
+\geometry{top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.5cm}   % 左侧留装订线
+\usepackage{amsmath,amssymb}
+\usepackage{tabularray}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\numberwithin{equation}{chapter}
+\DefTblrTemplate{conthead-text}{default}{（续）}
+\DefTblrTemplate{contfoot-text}{default}{续表见下页}
+
+% 页眉页脚：章名在左，页码在右
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small \thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% 中文 \autoref 名称
+\def\chapterautorefname{章}
+\def\sectionautorefname{节}
+\def\figureautorefname{图}
+\def\tableautorefname{表}
+\def\equationautorefname{式}

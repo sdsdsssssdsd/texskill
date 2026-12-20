@@ -1,0 +1,55 @@
+% !TEX program = xelatex
+%  lists-options-demo.tex —— enumitem 常用参数一处一例（label / start / resume / inline / ref / widest）
+\documentclass[UTF8,zihao=-4]{ctexart}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{indentfirst}
+\usepackage[inline,shortlabels]{enumitem}
+\setlength{\parindent}{2em}
+
+\begin{document}
+\section{自定义标签}
+\begin{enumerate}[label=(\roman*), wide=\parindent]
+  \item 小写罗马
+  \item 第二项
+\end{enumerate}
+
+\section{从第 N 条开始：start（可复现才用）}
+\begin{enumerate}[start=5, label=\arabic*.]
+  \item 第五条
+  \item 第六条
+\end{enumerate}
+
+\section{接续编号：resume（推荐）}
+\begin{enumerate}[label=\arabic*., wide=\parindent]
+  \item 第一条
+  \item 第二条
+\end{enumerate}
+正文隔一段。
+\begin{enumerate}[label=\arabic*., resume, wide=\parindent]
+  \item 第三条（自动接 3）
+\end{enumerate}
+
+\section{行内列表：enumerate*}
+行内依次是 \begin{enumerate*}[label=(\arabic*)] \item 抽样 \item 问卷 \item 清洗 \end{enumerate*} 三步。
+
+\section{按最宽编号对齐：widest}
+\begin{enumerate}[label=\arabic*., widest=99, align=left, leftmargin=*]
+  \item 一位数条目
+  \item 两位数条目
+\end{enumerate}
+
+\section{引用只显示数字：ref}
+\begin{enumerate}[label=(\alph*), ref=\alph*]
+  \item\label{it:a} 条目 A
+  \item\label{it:b} 条目 B
+\end{enumerate}
+正文引 \ref{it:a} 只输出字母 a。
+
+\section{短横样式：shortlabels}
+\begin{enumerate}[(1), wide=\parindent]
+  \item 括号数字
+  \item 第二项
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,10 @@
+\chapter{复现信息}\label{app:reproduce}
+
+复现环境为 TeX Live 2025 的 XeLaTeX 与 BibTeX，中文字体使用 ctex 自带的 Fandol 字族；模板在本目录运行以下命令重建正式 PDF（产物位于 \texttt{build/main.pdf}）：
+
+\begin{verbatim}
+latexmk -xelatex -interaction=nonstopmode \
+  -halt-on-error -file-line-error main.tex
+\end{verbatim}
+
+配套脚本入口：\texttt{python -X utf8 ../../../40-工具/latex\_build.py .} 会执行清理构建、生成图表清单、复制发布 PDF 并输出构建回执。正文数字为合成样例数据；真实项目替换 \texttt{metadata.tex}、章节、表与图后，请按《规范 09》的出版检查清单逐项验收，并保留构建回执与清单以保证可追溯。

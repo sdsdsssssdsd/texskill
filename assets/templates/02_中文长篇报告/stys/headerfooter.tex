@@ -1,0 +1,27 @@
+% headerfooter.tex
+
+\usepackage{fancyhdr}
+
+% 正文：fancy + plain（保持你原来的设置）
+\fancypagestyle{fancy}{
+	\fancyhf{}
+	\fancyhead[C]{\songti\fontsize{10.5pt}{12pt}\selectfont \leftmark}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0.4pt}
+}
+
+\fancypagestyle{plain}{    % 章首页
+	\fancyhf{}
+	\fancyhead[C]{\songti\fontsize{10.5pt}{12pt}\selectfont \leftmark}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0.4pt}
+}
+
+\pagestyle{fancy}
+
+% 摘要单独样式（无页眉线）
+\fancypagestyle{abstract}{
+	\fancyhf{}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}

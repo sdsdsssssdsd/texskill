@@ -1,0 +1,80 @@
+% !TEX program = xelatex
+%=====================================================================
+%  thesis-skeleton.tex —— 中文学位论文骨架（ctexbook）
+%  2026-11-18 重建；已实测 xelatex 两遍 exit 0。
+%  注：学位论文必须用 book 类（\chapter 是一级）；用 ctexart 会把章变成节，标题对齐全错。
+%=====================================================================
+\documentclass[UTF8,zihao=-4,a4paper,twoside,openany]{ctexbook}
+\input{thesis-preamble}
+
+\begin{document}
+
+% ---------------- 封面 ----------------
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\zihao{2}\bfseries 学位论文题目：不要超过 25 个字\par}
+  \vspace{1.2cm}
+  {\zihao{4} 副标题（可省）\par}
+  \vspace{3cm}
+  {\zihao{4}
+    学\qquad 院：某某学院\par\vspace{0.6cm}
+    专\qquad 业：某某专业\par\vspace{0.6cm}
+    姓\qquad 名：张三\par\vspace{0.6cm}
+    学\qquad 号：2023000001\par\vspace{0.6cm}
+    指导教师：李四\ 教授\par}
+  \vfill
+  {\zihao{4} 2027 年 6 月\par}
+\end{titlepage}
+
+% ---------------- 前置部分（罗马页码）----------------
+\frontmatter
+\pagenumbering{Roman}
+
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+摘要单独成页，四段：问题、方法、结果、意义。中文摘要一般 500--800 字，关键词 3--5 个。
+
+\noindent\textbf{关键词：}关键词一；关键词二；关键词三
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+The English abstract is a faithful translation of the Chinese one, 250--300 words,
+with the same structure. Do not cite references or number figures here.
+
+\noindent\textbf{Keywords:} keyword one; keyword two; keyword three
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ---------------- 正文 -----------------
+\mainmatter
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{chapters/ch1}
+\include{chapters/ch2}
+
+\chapter{实证结果}\label{ch:result}
+\section{描述性统计}
+\section{回归结果}
+
+\chapter{结论与展望}\label{ch:concl}
+\section{研究结论}
+\section{研究局限}
+
+% ---------------- 参考文献 ----------------
+\backmatter
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+\begin{thebibliography}{99}
+\bibitem{r1} 吴明隆. 问卷统计分析实务[M]. 重庆: 重庆大学出版社, 2010.
+\bibitem{r2} 金勇进, 姜天英. 抽样技术[M]. 5 版. 北京: 中国人民大学出版社, 2021.
+\end{thebibliography}
+
+\appendix
+\chapter{调查问卷}
+附录内容。
+
+\end{document}

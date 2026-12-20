@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+% ============================================================
+% 模板 02 · 中文长篇报告（ctexrep，一、（一）1.（1）体系）
+% 适用：调研报告、结题报告、课程大作业、竞赛报告
+% 编译：latexmk -xelatex main.tex
+% ============================================================
+\documentclass[12pt,a4paper]{ctexrep}
+
+\input{stys/packages}
+\input{stys/format}
+\input{stys/headerfooter}
+
+\begin{document}
+
+	% ========== 封面 ==========
+	\input{stys/cover}
+
+	% ========== 摘要与目录：罗马页码 ==========
+	\pagenumbering{Roman}
+	\pagestyle{abstract}
+	\subfile{chapters/abstract}
+
+	\pagestyle{fancy}
+	\tableofcontents
+	\listoffigures
+	\listoftables
+	\clearpage
+
+	% ========== 正文：阿拉伯页码 ==========
+	\pagenumbering{arabic}
+	\setcounter{chapter}{0}
+
+	\subfile{chapters/chapter1}
+	\subfile{chapters/chapter2}
+	\subfile{chapters/chapter3}
+	\subfile{chapters/chapter4}
+	\subfile{chapters/chapter5}
+	\subfile{chapters/chapter6}
+
+	\subfile{chapters/references}
+
+\end{document}

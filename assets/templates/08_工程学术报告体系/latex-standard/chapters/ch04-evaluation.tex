@@ -1,0 +1,27 @@
+\chapter{验证}\label{ch:evaluation}
+
+验证采用预注册式判据：主指标为 Recall@5 与 nDCG@5，同时报告均值、差值与 95\% 置信区间。nDCG 的折损定义沿用经典形式\cite{jarvelin2002ndcg}，区间估计采用自助法\cite{efron1993bootstrap}。模板只演示汇报格式：读者在自己的项目中须把判据写进研究问题文档，并在实验前固定。
+
+打分模型见式~\eqref{eq:score}，其中 \(\alpha\) 控制两路打分的权重，\(s_{\mathrm{sparse}}\) 与 \(s_{\mathrm{dense}}\) 分别表示稀疏与稠密打分。
+
+\begin{equation}\label{eq:score}
+s(q,d) = \alpha \cdot s_{\mathrm{sparse}}(q,d) + (1-\alpha)\cdot s_{\mathrm{dense}}(q,d)
+\end{equation}
+
+表~\ref{tab:example} 给出两组模板配置的演示指标，图~\ref{fig:example} 以柱形对比同一组合成数据。表中的数值仅用于演示版式与引用方式，不代表真实系统评测结果。
+
+\begin{table}[htbp]
+\centering
+\caption{两组模板配置的检索指标演示对比（合成样例数据）}
+\label{tab:example}
+\input{tables/example-table}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/example-figure.pdf}
+\caption{两组模板配置的 Recall@5 演示对比（合成样例数据）}
+\label{fig:example}
+\end{figure}
+
+从演示数据看，配置 B 的两项指标均高于配置 A；该差异仅为版式示例，模板不据此给出任何统计显著性结论。实际项目须报告差值、区间与检验结果，并把全部数字绑定到事实源文件。

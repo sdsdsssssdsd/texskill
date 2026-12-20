@@ -1,0 +1,75 @@
+% !TEX program = xelatex
+%  figures-pgfplots-panels.tex —— 多面板 / 子图排版模板（pgfplots groupplots）
+%  2026-11-18 重建；实测 xelatex exit 0。
+%  要点：面板尺寸按版面最终宽度定；两张并排时每个面板宽 = (版心宽 - 间隙)/2，缩放比恒为 1。
+\documentclass[UTF8,zihao=-4]{ctexart}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+
+% 论文级统一样式：黑框黑刻度、无网格、图例在上、字号与正文一致
+\pgfplotsset{
+  paper/.style={
+    width=0.48\linewidth, height=0.42\linewidth,
+    tick label style={font=\small},
+    label style={font=\small},
+    title style={font=\small},
+    legend style={font=\small, draw=none, fill=none},
+    axis line style={black},
+    tick style={black},
+    every axis plot/.append style={thick},
+    grid=none,
+  },
+}
+
+\begin{document}
+\section{双面板并排}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={group size=2 by 1, horizontal sep=1.2cm},
+      paper, width=0.46\linewidth, height=0.38\linewidth,
+    ]
+      \nextgroupplot[title={(a) 线性增长}, xlabel={自变量 $x$}, ylabel={因变量 $y$}]
+        \addplot[mark=*, mark size=1.4pt] coordinates {(0,1) (1,2.2) (2,3.1) (3,4.4) (4,5.0)};
+      \nextgroupplot[title={(b) 饱和增长}, xlabel={自变量 $x$}, ylabel={}]
+        \addplot[mark=square*, mark size=1.4pt] coordinates {(0,0.4) (1,1.6) (2,2.6) (3,3.1) (4,3.3)};
+        \addplot[dashed, domain=0:4, samples=60] {3.4*(1-exp(-0.9*x))};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{两个面板共享纵轴标度时的排版（图题在图下方）}
+  \label{fig:panels}
+  \caption*{\footnotesize 资料来源：示意数据，仅示范版式。}
+\end{figure}
+
+\section{四面板网格}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={group size=2 by 2, horizontal sep=1.0cm, vertical sep=1.0cm},
+      paper, width=0.44\linewidth, height=0.34\linewidth,
+    ]
+      \nextgroupplot[title={(a)}, xlabel={$x$}, ylabel={$y$}]
+        \addplot[mark=*, mark size=1pt] coordinates {(0,0) (1,1) (2,4) (3,9)};
+      \nextgroupplot[title={(b)}, xlabel={$x$}]
+        \addplot[mark=triangle*, mark size=1.6pt] coordinates {(0,3) (1,2) (2,2) (3,1)};
+      \nextgroupplot[title={(c)}, xlabel={$x$}, ylabel={$y$}]
+        \addplot[mark=diamond*, mark size=1.6pt] coordinates {(0,5) (1,3) (2,3) (3,1)};
+      \nextgroupplot[title={(d)}, xlabel={$x$}]
+        \addplot[mark=o, mark size=1.4pt] coordinates {(0,1) (1,2) (2,2) (3,4)};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{四面板网格：横向间隙 1.0cm、纵向间隙 1.0cm，面板等宽等高}
+  \label{fig:panels4}
+\end{figure}
+
+\end{document}

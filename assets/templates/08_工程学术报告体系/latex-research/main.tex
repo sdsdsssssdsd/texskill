@@ -1,0 +1,41 @@
+% !TeX program = xelatex
+% 工程学术报告模板（Research）：研究型项目报告的完整论证骨架
+% 构建：latexmk   （见 latexmkrc，产物 build/main.pdf）
+\documentclass[UTF8,fontset=fandol,a4paper,12pt,openany]{ctexrep}
+\input{metadata}
+\input{preamble}
+
+\begin{document}
+\pagenumbering{roman}
+\input{frontmatter/titlepage}
+\input{frontmatter/abstract-zh}
+\clearpage
+\input{frontmatter/abstract-en}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\input{chapters/ch01-introduction}
+\input{chapters/ch02-related-work}
+\input{chapters/ch03-questions}
+\input{chapters/ch04-method}
+\input{chapters/ch05-experiment}
+\input{chapters/ch06-results}
+\input{chapters/ch07-threats-conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{参考文献}
+\bibliography{bibliography/references}
+
+\clearpage
+\appendix
+\input{appendices/A-notation}
+\input{appendices/B-reproduce}
+
+\end{document}

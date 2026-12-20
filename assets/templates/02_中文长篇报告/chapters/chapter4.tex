@@ -1,0 +1,50 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\chapter{结果与分析}
+\label{ch:4}
+
+\section{描述性统计}
+\label{sec:descriptive}
+
+【连续变量给均值/标准差/偏度峰度；分类变量给频数占比；与量表中点做单样本检验】
+
+\section{信度与效度检验}
+\label{sec:reliability}
+
+【Cronbach alpha、组合信度 CR、平均方差抽取量 AVE、区分效度（AVE 平方根与相关系数比较）】
+
+\section{假设检验}
+\label{sec:test}
+
+基准模型设定为
+\begin{equation}
+	Y_i = \beta_0 + \beta_1 X_i + \gamma' Z_i + \varepsilon_i ,
+	\label{eq:model}
+\end{equation}
+回归结果见表~\ref{tab:reg}，括号内为稳健标准误。
+
+\begin{table}[htbp]
+	\centering
+	\caption{基准回归结果}
+	\label{tab:reg}
+	\begin{tabular}{lccc}
+		\toprule
+		变量 & 模型(1) & 模型(2) & 模型(3) \\
+		\midrule
+		核心解释变量 & 0.000*** & 0.000*** & 0.000** \\
+		            & (0.000)  & (0.000)  & (0.000) \\
+		控制变量     & 否 & 是 & 是 \\
+		固定效应     & 否 & 否 & 是 \\
+		$R^2$        & 0.000 & 0.000 & 0.000 \\
+		观测值       & 000 & 000 & 000 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{稳健性与内生性处理}
+\label{sec:robust}
+
+【替换测量、剔除极端值、更换估计方法、工具变量或 PSM；每条一句结论，不通过也要写】
+
+\end{document}

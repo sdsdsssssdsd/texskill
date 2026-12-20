@@ -1,0 +1,176 @@
+%=====================================================================
+%  preamble.tex —— 讲义共用导言区（main.tex 与 preview.tex 共用）
+%
+%  只放 \usepackage 与宏定义，不含 \documentclass、\begin{document}。
+%  改这里会同时影响「全本」与「单章预览」，两者的字体、行距、定理样式因此不会走样。
+%=====================================================================
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+% 浮动体参数：本讲义图多且多为通栏大图，默认值会把高于 0.7\textheight 的图挤到
+% 独占浮动页（图与正文被拆到不同页）。放宽顶部比例，让大图能停在页顶、正文续在下方。
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{mathtools}
+\usepackage{bm}
+% 数学模式里的逗号属标点类，TeX 会在其后加 3mu（约 1.8pt）间距，数字串因此
+% 被拉开成「11.111, 22.222」这种每处逗号都带空隙的样子。icomma 让「逗号后紧接
+% 数字」按普通字符排，不再补 3mu；正文里的大数、小数、区间写法与原书正文一致。
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{array,booktabs,multirow}
+\usepackage{tabularray}   % longtblr：跨页符号表（tabular 不能跨页）
+% 续表提示中文化：默认会输出英文 "(Continued)"
+\DefTblrTemplate{conthead-text}{default}{（续）}
+\DefTblrTemplate{contfoot-text}{default}{（接下页）}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{algorithm}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+
+% 长英文串/中英混排断不开时允许拉开字距，消除 Overfull（实测把 16.8pt 溢出处修掉）
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+% ---- 未写章节的引用：显示全书计划章号（不出现「??」，也不再加灰色提示）----
+% ch02–ch08 尚未撰写，但前言与第 1 章已按本书既定章序引用了这些章。直接 \ref 会留下「??」。
+% 这里给未定义的章标签配一张「计划章号」表：标签还没定义时按表显示章号（中文数字，与 ctexbook 的「第一章」同一套写法），
+% 某章补齐后 \ref 自动接管，正文与前言都不用再改。
+\makeatletter
+\@namedef{chnum@ch:linear}{一}
+\@namedef{chnum@ch:inverse}{二}
+\@namedef{chnum@ch:pde}{三}
+\@namedef{chnum@ch:variation}{四}
+\@namedef{chnum@ch:sparse}{五}
+\@namedef{chnum@ch:segmentation}{六}
+\@namedef{chnum@ch:cnn}{七}
+\@namedef{chnum@ch:deepinverse}{八}
+\newcommand{\chapref}[1]{%
+  \ifcsname r@#1\endcsname
+    \ref{#1}%
+  \else
+    \ifcsname chnum@#1\endcsname \csname chnum@#1\endcsname \else ???\fi
+  \fi}
+\makeatother
+
+%------------------------- 颜色 -------------------------
+\definecolor{keycol}{RGB}{0,90,150}
+\definecolor{advcol}{RGB}{150,60,20}
+\definecolor{boxcol}{RGB}{60,90,60}
+
+%------------------------- 定理类环境 -------------------------
+% 定理类环境（定理/命题/引理/推论/定义/例/注/公理）与证明的头一律顶格、不另加首行缩进：
+% 与原版讲义一致（原版 PDF 里「证明.」的头就压在版心左缘 70.9 pt）。
+% 若日后要改成缩进 2em：\newtheoremstyle 的第 4 个参数写 2em，并把 proof 的 \itemindent 设为 2em。
+
+\numberwithin{equation}{chapter}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{proposition}{命题}[chapter]
+\newtheorem{lemma}{引理}[chapter]
+\newtheorem{corollary}{推论}[chapter]
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[chapter]
+\newtheorem{example}{例}[chapter]
+% 注是读起来像正文的一段旁注（不是定义/定理那样的陈列项），所以它的头按正文段首缩进：
+% 头那一行缩 2em，续行回到版心左缘（首行缩进，不整块右移）；定义/定理/命题/例/证明仍顶格。
+\newtheoremstyle{remarkpar}{3pt}{3pt}{\normalfont}{2em}{\bfseries}{.}{0.5em}{}
+\theoremstyle{remarkpar}
+\newtheorem{remark}{注}[chapter]
+\theoremstyle{definition}
+\newtheorem{axiom}{公理}[chapter]
+
+%------------------------- 盒子 -------------------------
+\newtcolorbox{keypoint}{
+  breakable, enhanced, colback=keycol!5, colframe=keycol!70!black,
+  boxrule=0.6pt, arc=2pt, left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={\bfseries 关键点}, fonttitle=\color{white}}
+\newtcolorbox{advanced}{
+  breakable, enhanced, colback=advcol!5, colframe=advcol!75!black,
+  boxrule=0.6pt, arc=2pt, left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={\bfseries 进阶选读（可跳过）}, fonttitle=\color{white}}
+\newtcolorbox{notebox}{
+  breakable, enhanced, colback=boxcol!5, colframe=boxcol!70!black,
+  boxrule=0.6pt, arc=2pt, left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+%------------------------- 列表 -------------------------
+% 列表缩进：符号/序号左缘对齐段首缩进（2em），项目文字再退约 1em；
+% leftmargin=* 按最宽标签自动定位项目文字（enumerate 的 1. 与 10. 同起点）。
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt,
+  labelindent=2em,labelsep=0.5em,leftmargin=*}
+\setlist[enumerate]{topsep=2pt,itemsep=1pt,parsep=0pt,
+  labelindent=2em,labelsep=0.5em,labelwidth=1.5em,leftmargin=4em,align=left}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+% 行间公式之后的文字要不要缩进，由源文件决定：让公式结束段落（空行），
+% 后文即以 2em 缩进另起一段。不要用 \everydisplay{\aftergroup\indent} ——
+% 它在 vertical mode 里提前开始段落，公式后会多出一个空行（实测 +19pt）。
+
+%------------------------- 算法 -------------------------
+% 算法用期刊通行的 ruled 浮动体：上横线、标题行「算法 1.1: 标题」、中横线，
+% 然后「输入 / 输出」两行与 Step 1、Step 2 … 的步骤，最后一条下横线；不画竖线、不加底色。
+% 编号随章（算法 1.1、1.2），与图 1.1、式 (1.1) 一致；步骤一律写 Step，不用裸数字。
+\floatname{algorithm}{算法}
+\floatstyle{ruled}
+\restylefloat{algorithm}
+\numberwithin{algorithm}{chapter}
+% ruled 浮动体的标题默认整体加粗，这里改成与图注同样的正体（标签与标题同字体）；
+% 三条横线与文字的间距略微放宽（默认 2pt 在中文里贴得太紧）
+\makeatletter
+\renewcommand{\floatc@ruled}[2]{#1: #2\par}
+\renewcommand{\fs@ruled}{\def\@fs@cfont{\bfseries}\let\@fs@capt\floatc@ruled
+  \def\@fs@pre{\kern2pt\hrule height0.8pt depth0pt\kern5pt}%
+  \def\@fs@post{\kern5pt\hrule height0.8pt depth0pt}%
+  \def\@fs@mid{\kern5pt\hrule height0.8pt depth0pt\kern5pt}%
+  \let\@fs@iftopcapt\iftrue}
+\makeatother
+
+% 输入 / 输出两行：与步骤同左缘，标签用黑体，冒号用全角
+\newcommand{\alginput}[1]{\par\noindent\textbf{输入：}#1\par}
+\newcommand{\algoutput}[1]{\par\noindent\textbf{输出：}#1\par}
+
+% 步骤列表：标签 Step 1、Step 2 … 左对齐；正文按标签宽度悬挂缩进，换行与首行对齐
+\newlist{algsteps}{enumerate}{1}
+\setlist[algsteps]{label=\textbf{Step \arabic*},ref=\arabic*,
+  topsep=2pt,partopsep=0pt,itemsep=2pt,parsep=1pt,
+  labelwidth=3em,labelsep=0.6em,leftmargin=3.6em,align=left}
+
+%------------------------- 页眉 -------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+%------------------------- 图件 -------------------------
+\graphicspath{{figures/ch01/}}
+% 图件自动生成的数值宏：\figval{<宏名>} 安全取值
+
+% ---- 图件脚本生成的数值宏 ----
+% 每个章节的图件脚本把数值写成 \csname 宏（见 tools/figures/ch01/），正文用 \figval{宏名} 取用。
+% 文件缺失时静默跳过，正文回退为 ??，不影响编译。
+\InputIfFileExists{src/generated/ch01/figgrid-values.tex}{}{}
+
+\newcommand{\figval}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textbf{??}\fi}
+
+%------------------------- 常用命令 -------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\T}{^{\!\top}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dvg}{\operatorname{div}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\prox}{\operatorname{prox}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\inner}[2]{\left\langle #1,#2\right\rangle}

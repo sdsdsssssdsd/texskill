@@ -1,0 +1,19 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+% 通用做法：手写参考文献（不依赖 bibtex）。
+% 文献较多时改用 bibtex：把整段换成
+%   \bibliographystyle{gbt7714-numerical} \bibliography{refs}
+% 再在 main 导言区加 \usepackage[numbers]{gbt7714}
+\begin{thebibliography}{99}
+	\addcontentsline{toc}{chapter}{参考文献}
+
+	\bibitem{ref1} 王某某, 李某某. 消费者感知价值对购买意愿的影响机制研究[J]. 管理评论, 2023, 35(6): 112--124.
+
+	\bibitem{ref2} Smith J A, Lee K M. Mechanisms of value perception in service consumption[J]. Journal of Consumer Research, 2021, 48(3): 401--419.
+
+	\bibitem{ref3} 吴明隆. 问卷统计分析实务[M]. 重庆: 重庆大学出版社, 2010.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,38 @@
+% !TeX program = xelatex
+% 工程学术报告模板（Standard）：标准项目报告骨架（引言、相关工作、需求与设计、验证、结论）
+% 构建：latexmk   （见 latexmkrc，产物 build/main.pdf）
+\documentclass[UTF8,fontset=fandol,a4paper,12pt,openany]{ctexrep}
+\input{metadata}
+\input{preamble}
+
+\begin{document}
+\pagenumbering{roman}
+\input{frontmatter/titlepage}
+\input{frontmatter/abstract-zh}
+\clearpage
+\input{frontmatter/abstract-en}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\input{chapters/ch01-introduction}
+\input{chapters/ch02-related-work}
+\input{chapters/ch03-requirements-design}
+\input{chapters/ch04-evaluation}
+\input{chapters/ch05-conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{参考文献}
+\bibliography{bibliography/references}
+
+\clearpage
+\appendix
+\input{appendices/A-reproduce}
+
+\end{document}

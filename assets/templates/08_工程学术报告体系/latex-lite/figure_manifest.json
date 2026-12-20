@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-18T17:23:26.623332+00:00",
+  "latex_dir": ".",
+  "count": 1,
+  "figures": [
+    {
+      "label": "fig:lite",
+      "caption": "两组模板配置的 Recall@5 演示对比（合成样例数据）",
+      "path": "figures/example-figure.pdf",
+      "sha256": "741991c2107e558b18f34b135c06eb466ea8c83151ac8538ff394cc75665b321",
+      "bytes": 12163,
+      "format": "pdf"
+    }
+  ]
+}

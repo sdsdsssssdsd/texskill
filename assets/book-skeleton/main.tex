@@ -1,0 +1,23 @@
+% !TEX program = xelatex
+%=====================================================================
+%  book-skeleton/main.tex —— 书籍 / 讲义骨架（ctexbook + stys 分文件宏包）
+%  2026-11-18 重建；已实测 xelatex 两遍 exit 0。
+%  约定：导言区只 \usepackage{stys/myconfig}；所有宏包与样式进 myconfig.sty。
+%=====================================================================
+\documentclass[UTF8,zihao=-4,a4paper,twoside,openany]{ctexbook}
+
+\usepackage{stys/myconfig}
+
+\title{书籍标题}
+\author{作者}
+\date{2027 年 1 月}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+
+\mainmatter
+\include{chapters/chap01}
+
+\end{document}

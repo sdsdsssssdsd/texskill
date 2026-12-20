@@ -1,0 +1,172 @@
+% !TEX program = xelatex
+%=====================================================================
+%  course-paper.tex —— 中文课程论文完整模板（ctexart）
+%  2026-11-18 由 J_TeX 归档重建；已实测 xelatex 两遍 exit 0。
+%  演示：摘要分段/关键词、三线表(longtblr)、图[ H ]、按节编号公式、
+%        五级列表、\autoref 汉化、参考文献。
+%=====================================================================
+\documentclass[UTF8,zihao=-4,a4paper]{ctexart}
+
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{tabularray}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{indentfirst}          % 铁律：节/章首段也要缩进
+% ---- 列表：五级编号一次设好（见 references/lists.md §4.1）----
+\usepackage{enumitem}
+\setlistdepth{9}
+\renewlist{enumerate}{enumerate}{5}
+\setlist[enumerate,1]{label=\textbf{(\arabic*)}, wide=\parindent, nosep}
+\setlist[enumerate,2]{label=\textbf{\Alph*.},   wide=\parindent, nosep}
+\setlist[enumerate,3]{label=\textbf{\alph*.},   wide=\parindent, nosep}
+\setlist[enumerate,4]{label=\textbf{\Roman*.},  wide=\parindent, nosep}
+\setlist[enumerate,5]{label=\textbf{\roman*.},  wide=\parindent, nosep}
+\newlist{zhlist}{enumerate}{2}
+\setlist[zhlist,1]{label=\chinese{zhlisti}、,    wide=\parindent, nosep}
+\setlist[zhlist,2]{label=（\chinese{zhlistii}）, wide=\parindent, nosep}
+
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+
+% ---- 排版基线 ----
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+% ---- 公式按节编号 ----
+\numberwithin{equation}{section}
+
+% ---- 表格：续页中文化（变体必须是 default，模板名必须小写）----
+\DefTblrTemplate{conthead-text}{default}{（续）}
+\DefTblrTemplate{contfoot-text}{default}{续表见下页}
+
+% ---- \autoref 汉化 ----
+\def\sectionautorefname{节}
+\def\subsectionautorefname{小节}
+\def\figureautorefname{图}
+\def\tableautorefname{表}
+\def\equationautorefname{式}
+\def\appendixautorefname{附录}
+
+% ---- 页眉页脚 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 中文课程论文模板}
+\fancyfoot[C]{\small 第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{中文课程论文模板：标题不要用问句}
+\author{张三\quad 某某大学某某学院}
+\date{2026 年 11 月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+摘要写四件事，一段 200--300 字，不出现图表号与文献号：什么问题；怎么做的（数据来源、样本量、核心方法）；
+发现了什么（按重要性 2--3 条，带关键数字）；意味着什么。
+
+第二段只写方法与数据边界。样本量、抽样方式、清洗规则要能对上正文，对不上就是数据造假的前兆。
+
+第三段只写结论与管理含义。
+
+\noindent\textbf{关键词：}课程论文；三线表；公式编号；交叉引用
+\end{abstract}
+
+\section{引言}\label{sec:intro}
+正文首段同样缩进两字（\verb|\usepackage{indentfirst}|）。引用文献用上标 \cite{ref1}，
+章节引用写 \autoref{sec:method}，图表引用写 \autoref{tab:demo} 与 \autoref{fig:demo}。
+
+\section{研究设计与方法}\label{sec:method}
+\subsection{变量与模型}
+基准模型设定为
+\begin{equation}\label{eq:base}
+  Y_i=\beta_0+\beta_1 X_i+\gamma' Z_i+\varepsilon_i ,
+\end{equation}
+其中 $Z_i$ 为控制变量向量，$\varepsilon_i$ 为随机扰动项。式 \eqref{eq:base} 的识别假设见 \autoref{sub:assume}。
+
+\subsection{识别假设}\label{sub:assume}
+\begin{equation}\label{eq:assume}
+  \mathbb{E}\left[\varepsilon_i \mid X_i, Z_i\right]=0 .
+\end{equation}
+
+\section{结果}\label{sec:result}
+\subsection{描述性统计}
+\autoref{tab:demo} 报告描述性统计。表格用 \texttt{longtblr}：三线表只留三条线
+（顶线、表头线、底线），列宽用 \texttt{Q[wd=...]} 固定，不跟随页宽。
+
+\begin{table}[H]
+  \centering
+  \caption{主要变量描述性统计}
+  \label{tab:demo}
+  \begin{longtblr}[
+    entry=none,
+    label=none,
+  ]{
+    colspec={Q[l,m,wd=3.4cm]Q[c,m,wd=1.9cm]Q[c,m,wd=1.9cm]Q[c,m,wd=2.2cm]},
+    hline{1,Z}={1pt},
+    hline{2}={0.5pt},
+    cells={valign=m},
+    rowhead=1,
+    row{1}={halign=c},
+  }
+    变量 & 观测数 & 均值 & 标准差 \\
+    满意度得分 & 512 & 3.86 & 0.74 \\
+    使用频率 & 512 & 4.12 & 1.05 \\
+    年龄 & 512 & 28.4 & 6.2 \\
+  \end{longtblr}
+  \par\smallskip\footnotesize 资料来源：作者整理。
+\end{table}
+
+\subsection{图形}
+图放 \autoref{fig:demo}。图题在图下方；资料来源用 \verb|\caption*{}| 放在题注之外；
+宽度一律写 \verb|width=\linewidth|，不要手写厘米数。
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][3.6cm][c]{0.8\linewidth}{\centering 图件占位：替换为 figures/xxx.pdf}}
+  \caption{示例图形（图题在图下方）}
+  \label{fig:demo}
+  \caption*{\footnotesize 资料来源：根据调查数据绘制。}
+\end{figure}
+
+\subsection{列表}
+五级编号在导言区一次设好（\verb|\renewlist{enumerate}{enumerate}{5}|），正文只管嵌套：
+\begin{enumerate}
+  \item 第一级
+  \begin{enumerate}
+    \item 第二级
+    \begin{enumerate}
+      \item 第三级
+      \begin{enumerate}
+        \item 第四级
+        \begin{enumerate}
+          \item 第五级
+        \end{enumerate}
+      \end{enumerate}
+    \end{enumerate}
+  \end{enumerate}
+  \item 回到第一级
+\end{enumerate}
+
+中文编号用自定义列表 \texttt{zhlist}：
+\begin{zhlist}
+  \item 一级条目
+  \begin{zhlist}
+    \item 二级条目
+  \end{zhlist}
+\end{zhlist}
+
+\section{结论}\label{sec:concl}
+结论只回答引言提出的问题，不引入新证据。
+
+\begin{thebibliography}{9}
+\bibitem{ref1} 吴明隆. 问卷统计分析实务：SPSS 操作与应用[M]. 重庆: 重庆大学出版社, 2010.
+\bibitem{ref2} 金勇进, 姜天英. 抽样技术[M]. 5 版. 北京: 中国人民大学出版社, 2021.
+\end{thebibliography}
+
+\end{document}

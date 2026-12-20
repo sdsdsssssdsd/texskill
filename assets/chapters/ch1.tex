@@ -1,0 +1,13 @@
+%  chapters/ch1.tex —— 正文内容片段（无 \documentclass、无 \begin{document}）
+%  被 \include：thesis-skeleton.tex 里 \include{chapters/ch1}
+%  单章预览：编译同目录的 ch1-standalone.tex，不要直接编译本文件
+%  （直接编译片段会报 \chapter 未定义、字体退化 nullfont、中文全丢——见 references/pitfalls.md）
+\chapter{绪论}\label{ch:intro}
+\section{研究背景}
+正文首段缩进两字（\texttt{indentfirst}）。章内互引写 \autoref{ch:method}、\autoref{sec:data}。
+
+\section{研究意义}
+\subsection{理论意义}
+\subsection{实践意义}
+\section{研究内容与技术路线}
+全文分四章：\autoref{ch:intro}、\autoref{ch:method}、\autoref{ch:result}、\autoref{ch:concl}。

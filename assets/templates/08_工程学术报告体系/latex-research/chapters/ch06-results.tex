@@ -1,0 +1,21 @@
+\chapter{结果与讨论}\label{ch:results}
+
+表~\ref{tab:results} 给出四组配置的演示指标，图~\ref{fig:results} 以柱形对比 Recall@5。演示数据中，融合配置的 Recall@5 为 0.7889，高于稀疏基线的 0.6556；重排配置的 Recall@5 为 0.8111，但其 P95 延迟与成本超过判据上限，按预注册规则判定为"代价不满足约束"。
+
+\begin{table}[htbp]
+\centering
+\caption{四组配置的演示指标（合成样例数据）}
+\label{tab:results}
+\input{tables/results-table}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/example-figure.pdf}
+\caption{四组配置的 Recall@5 演示对比（合成样例数据）}
+\label{fig:results}
+\end{figure}
+
+讨论时须把观察与解释分开：观察是演示数据上的名次提升，解释是稀疏与稠密检索的互补性；后者在真实项目中需要另做机制验证（命中并集、重合度与失败案例分布）。统计不显著的比较只能写"未观察到足够证据"，不得写成趋势性支持。全部数字为合成样例，仅演示研究型报告的汇报格式。
+
+RQ1 在演示数据上记为支持（提升与区间按预注册口径报告）；RQ2 对重排配置记为不支持（延迟与成本超限）；RQ3 在合成数据上的参数趋势只作模拟参考，需要真实数据复核。

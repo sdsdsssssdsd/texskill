@@ -1,0 +1,55 @@
+% !TEX program = xelatex
+%  lists-recipes-demo.tex —— 现成配方：粘贴即用（章节编号 / 步骤 / 圈号 / 括号 / 中文 / 紧凑）
+\documentclass[UTF8,zihao=-4]{ctexart}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{circledsteps}
+\setlength{\parindent}{2em}
+\setlistdepth{9}
+
+% 配方 1：中文编号（一、（一））
+\newlist{zhlist}{enumerate}{2}
+\setlist[zhlist,1]{label=\chinese{zhlisti}、,    wide=\parindent, nosep}
+\setlist[zhlist,2]{label=（\chinese{zhlistii}）, wide=\parindent, nosep}
+% 配方 2：步骤（Step 1）
+\newlist{steplist}{enumerate}{1}
+\setlist[steplist,1]{label=\textbf{Step \arabic*}, labelwidth=3.4em, leftmargin=4em, align=left, nosep}
+% 配方 3：圈号（不依赖字体）
+\newlist{circlist}{enumerate}{1}
+\setlist[circlist,1]{label=\Circled{\arabic*}, leftmargin=2.4em, nosep}
+% 配方 4：紧凑（条目多、页面紧）
+\newlist{tightlist}{itemize}{1}
+\setlist[tightlist,1]{label=--, nosep, leftmargin=2em}
+
+\begin{document}
+\section{中文编号}
+\begin{zhlist}
+  \item 研究背景
+  \begin{zhlist}
+    \item 行业规模
+    \item 政策环境
+  \end{zhlist}
+  \item 研究意义
+\end{zhlist}
+
+\section{步骤}
+\begin{steplist}
+  \item 载入数据并检查缺失
+  \item 清洗与加权
+  \item 建模与稳健性
+  \item 输出三线表与图
+\end{steplist}
+
+\section{圈号}
+\begin{circlist}
+  \item 预调查 \quad \item 正式调查 \quad \item 复核
+\end{circlist}
+
+\section{紧凑清单}
+\begin{tightlist}
+  \item 描述统计 \item 交叉分析 \item 差异检验 \item 回归 \item 聚类
+\end{tightlist}
+
+\end{document}

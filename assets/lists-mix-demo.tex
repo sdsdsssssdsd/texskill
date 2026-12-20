@@ -1,0 +1,50 @@
+% !TEX program = xelatex
+%  lists-mix-demo.tex —— 混合嵌套：有序/无序/描述三种交替，演示缩进与空行
+\documentclass[UTF8,zihao=-4]{ctexart}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\setlistdepth{9}
+\renewlist{enumerate}{enumerate}{5}
+\setlist[enumerate,1]{label=\textbf{(\arabic*)}, wide=\parindent, nosep}
+\setlist[enumerate,2]{label=\textbf{\Alph*.},   wide=\parindent, nosep}
+\setlist[enumerate,3]{label=\textbf{\alph*.},   wide=\parindent, nosep}
+\setlist[itemize]{topsep=2pt, itemsep=1pt, parsep=0pt, labelindent=2em, labelsep=0.5em, leftmargin=*}
+\setlength{\parindent}{2em}
+
+\begin{document}
+\section{有序里套无序}
+\begin{enumerate}
+  \item 第一步：明确研究问题
+    \begin{itemize}
+      \item 现状数据支持什么
+      \item 现有研究缺什么
+    \end{itemize}
+  \item 第二步：设计抽样框
+    \begin{enumerate}
+      \item 确定目标总体
+      \item 选择抽样方式
+    \end{enumerate}
+\end{enumerate}
+
+列表后必须空一行再起正文，否则 LaTeX 当同段续写、这段首行会顶格。本行就是示范。
+
+\section{无序里套有序}
+\begin{itemize}
+  \item 数据侧
+    \begin{enumerate}
+      \item 二手数据：统计局、CGSS
+      \item 一手数据：问卷、访谈
+    \end{enumerate}
+  \item 方法侧
+\end{itemize}
+
+\section{描述式列表}
+\begin{description}[leftmargin=6em, style=nextline]
+  \item[研究问题] 用户为什么从免费转向付费？
+  \item[分析单位] 个体
+  \item[时间范围] 近三个月
+\end{description}
+
+\end{document}

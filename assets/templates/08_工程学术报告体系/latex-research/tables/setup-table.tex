@@ -1,0 +1,12 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tblr}{colspec={X[1.6,l]X[1.5,l]X[2.2,l]},colsep=6pt,rowsep=4pt,row{1}={font=\bfseries}}
+\toprule
+配置 & 组成 & 预注册判据 \\
+\midrule
+仅稀疏 & BM25 & 基线 \\
+仅稠密 & 向量近邻 & 对比 \\
+融合 & BM25 + 稠密 + RRF & 提升 \(\geq\) 0.05 且区间不跨 0 \\
+重排 & 融合 + 交叉编码器 & 延迟 \(\leq\) 500\,ms 且成本 \(\leq\) 3.00 元 \\
+\bottomrule
+\end{tblr}
+\end{adjustbox}

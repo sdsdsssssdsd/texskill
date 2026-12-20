@@ -1,0 +1,143 @@
+% =========================
+% format.tex
+% =========================
+
+\geometry{a4paper,top=2.54cm,bottom=2.54cm,left=3.18cm,right=3.18cm}
+
+\setCJKmainfont[AutoFakeBold=1.5]{SimSun}
+\setCJKsansfont[AutoFakeBold=true]{SimHei}
+
+\renewcommand\normalsize{\fontsize{12pt}{15pt}\selectfont}
+\linespread{1.25}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.5\baselineskip}
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{2}
+
+
+
+
+
+
+
+
+
+% 正文编号格式：一、；（一）；1.；（1）；1）
+\renewcommand\thechapter{\chinese{chapter}、}
+\renewcommand\thesection{（\chinese{section}）}
+\renewcommand\thesubsection{\arabic{subsection}.}
+\renewcommand\thesubsubsection{（\arabic{subsubsection}）}
+\renewcommand\theparagraph{\arabic{paragraph}）}
+
+% 目录编号格式：去掉“第/章”
+\ctexset{
+	chapter = {
+		name = {},
+		number = \chinese{chapter}、,
+		lofskip = 0pt,
+		lotskip = 0pt
+	},
+	section = {name = {}, number = （\chinese{section}）},
+	subsection = {name = {}, number = \arabic{subsection}.},
+	subsubsection = {name = {}, number = （\arabic{subsubsection}）},
+	paragraph = {name = {}, number = \arabic{paragraph}）}
+}
+
+
+% --- 目录排版 ---
+\titlecontents{chapter}
+[0pt]{\bfseries}
+{\contentslabel{1.6em}}{\hspace*{-1.6em}}
+{\titlerule*[0.5pc]{.}\contentspage}
+
+\titlecontents{section}
+[1.6em]{}
+{\contentslabel{2.0em}}{}
+{\titlerule*[0.5pc]{.}\contentspage}
+
+\titlecontents{subsection}
+[3.6em]{}
+{\contentslabel{1.6em}}{}
+{\titlerule*[0.5pc]{.}\contentspage}
+
+\titlecontents{subsubsection}
+[5.2em]{}
+{\contentslabel{2.0em}}{}
+{\titlerule*[0.5pc]{.}\contentspage}
+
+% --- 标题样式（四级均加粗，三四级改为黑体 \heiti） ---
+\titleformat{\chapter}{\centering\bfseries\heiti\fontsize{15pt}{18pt}\selectfont}{\thechapter}{0.6em}{}
+\titlespacing{\chapter}{0pt}{0pt}{1em}
+
+\titleformat{\section}{\bfseries\heiti\fontsize{14pt}{17pt}\selectfont}{\thesection}{0.6em}{}
+\titlespacing{\section}{0pt}{0.5\baselineskip}{0.5\baselineskip}
+
+\titleformat{\subsection}{\bfseries\heiti\fontsize{12pt}{15pt}\selectfont}{\thesubsection}{0.6em}{}
+\titlespacing{\subsection}{0pt}{0.5\baselineskip}{0.5\baselineskip}
+
+\titleformat{\subsubsection}{\bfseries\heiti\fontsize{12pt}{15pt}\selectfont}{\thesubsubsection}{0.6em}{}
+\titlespacing{\subsubsection}{2em}{0.5\baselineskip}{0.5\baselineskip}
+
+\titleformat{\paragraph}{\bfseries\songti\fontsize{12pt}{15pt}\selectfont}{\theparagraph}{0.6em}{}
+\titlespacing{\paragraph}{2em}{0.5\baselineskip}{0.5\baselineskip}
+
+% --- 图表题注及编号（全文连续编号） ---
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+
+\captionsetup{font=small,labelfont=normalfont,textfont=normalfont,justification=centering}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\DeclareCaptionLabelSeparator{twospace}{\hspace{1em}}
+\captionsetup{labelsep=twospace}
+
+% --- 图表目录样式设置 ---
+\renewcommand{\listfigurename}{图目录}
+\renewcommand{\listtablename}{表目录}
+
+\titlecontents{figure}
+[0pt]{}
+{\makebox[3.5em][l]{图 \thecontentslabel}} 
+{}
+{\titlerule*[0.5pc]{.}\contentspage}
+
+\titlecontents{table}
+[0pt]{}
+{\makebox[3.5em][l]{表 \thecontentslabel}} 
+{}
+{\titlerule*[0.5pc]{.}\contentspage}
+
+
+
+
+
+
+
+% --- 公式编号显示为：公式（1） ---
+\renewcommand{\theequation}{\arabic{equation}}
+\newcommand{\eqname}{公式}
+\makeatletter
+\AtBeginDocument{%
+	\def\tagform@#1{\maketag@@@{\textnormal{\eqname（#1）}}}%
+	\def\@eqnnum{\hbox{\normalfont\normalcolor \eqname（\theequation）}}%
+}
+\makeatother
+
+% 脚注圈号
+\renewcommand{\thefootnote}{\ding{\numexpr171+\value{footnote}}}
+
+
+
+% --- 上标引用 upcite ---
+\usepackage[numbers,sort&compress]{natbib}
+\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}
+
+
+\DefTblrTemplate{conthead-text}{default}{（续）}
+\DefTblrTemplate{contfoot-text}{default}{续表见下页}
+
+
+\setcounter{MaxMatrixCols}{200}   % 或更大

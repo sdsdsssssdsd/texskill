@@ -1,0 +1,31 @@
+% chapters/chap01.tex —— 章文件：只写内容，不写 \documentclass
+\chapter{绪论}\label{ch:intro}
+
+\section{为什么写这本书}
+正文首段缩进两字。章内引用写 \autoref{ch:intro}、\autoref{tab:demo}、\autoref{eq:demo}。
+
+\section{全书结构}
+全书共三章。
+
+\section{示例：表与公式}
+\begin{equation}\label{eq:demo}
+  f(x)=\frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{符号表}
+  \label{tab:demo}
+  \begin{longtblr}[entry=none,label=none]{
+    colspec={Q[l,m,wd=3.2cm]Q[l,m,wd=8.4cm]},
+    hline{1,Z}={1pt}, hline{2}={0.5pt}, cells={valign=m}, rowhead=1, row{1}={halign=c},
+  }
+    符号 & 含义 \\
+    $\mu$ & 均值 \\
+    $\sigma$ & 标准差 \\
+  \end{longtblr}
+\end{table}
+
+\begin{definition}[样本]
+从总体中抽取的若干个体的集合称为样本。
+\end{definition}

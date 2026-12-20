@@ -1,0 +1,12 @@
+\chapter{实验设计}\label{ch:experiment}
+
+实验对象是合成客服问答语料（演示数据）：语料 1200 篇、6 个类别各 200 篇；评测集 180 条查询、每类 30 条、每条查询有一个已知相关文档。全部数据在正文与图表中标注为合成样例，种子固定为 20261218，控制变量与配置见附录~\ref{app:reproduce}。表~\ref{tab:setup} 汇总四组配置与判据。
+
+\begin{table}[htbp]
+\centering
+\caption{实验配置与预注册判据（演示）}
+\label{tab:setup}
+\input{tables/setup-table}
+\end{table}
+
+指标定义为：Recall@5 是前五条中命中已知相关文档的查询占比；nDCG@5 采用二值相关性与对数折损\cite{jarvelin2002ndcg}；MRR 为首个命中名次倒数的均值；延迟取 P95，成本折算为每千次查询的人民币元。区间估计采用配对自助法，重抽样 2000 次\cite{efron1993bootstrap}；同一查询集上的命中与未命中比较采用 McNemar 检验\cite{dietterich1998}。主比较预先指定为融合配置对稀疏基线的 Recall@5 与 nDCG@5，其余比较为次要或探索性，报告时注明未做多重比较校正。

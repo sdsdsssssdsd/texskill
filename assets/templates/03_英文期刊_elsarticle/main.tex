@@ -1,0 +1,100 @@
+% !TeX program = pdflatex
+% ============================================================
+% 模板 03 · 英文期刊投稿（Elsevier elsarticle，编号制）
+% 编译：latexmk -pdf main.tex   （自动跑 bibtex）
+% 单栏双栏切换：\documentclass[preprint,12pt]{elsarticle}  ->  改为
+%   \documentclass[final,5p,times,twocolumn]{elsarticle}
+% ============================================================
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+\journal{Journal Name}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Paper Title: Replace With Your Study Title}
+
+\author[a]{First Author\corref{cor1}}
+\ead{first.author@example.edu}
+\author[b]{Second Author}
+\author[a]{Third Author}
+
+\cortext[cor1]{Corresponding author.}
+\affiliation[a]{organization={School of Business, XX University},
+            addressline={Street}, city={City}, postcode={000000}, country={China}}
+\affiliation[b]{organization={Department of Statistics, YY University},
+            city={City}, postcode={000000}, country={China}}
+
+\begin{abstract}
+Write 150--250 words: the problem, the data and method, the three main findings with key numbers, and the contribution. Do not cite references or number figures in the abstract.
+\end{abstract}
+
+\begin{keyword}
+consumer behavior \sep survey research \sep structural equation model \sep willingness to pay
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+Motivate the study in three moves: what is known, what is missing, and what this paper adds. Cite as \cite{ref1,ref2}. End with a short paragraph listing contributions.
+
+\section{Data and Method}
+\label{sec:method}
+
+Describe the sampling frame, the survey instrument, the final sample ($N=000$), and the estimation strategy. The baseline specification is
+\begin{equation}
+  Y_i = \beta_0 + \beta_1 X_i + \gamma' Z_i + \varepsilon_i ,
+  \label{eq:model}
+\end{equation}
+where $Z_i$ is a vector of controls.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Descriptive statistics}
+  \label{tab:desc}
+  \begin{tabular}{lcccc}
+    \toprule
+    Variable & Mean & SD & Min & Max \\
+    \midrule
+    Purchase intention & 0.00 & 0.00 & 0 & 7 \\
+    Perceived value    & 0.00 & 0.00 & 0 & 7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:desc} reports descriptive statistics. Replace the placeholder text with results and refer to figures as Fig.~\ref{fig:frame}.
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\begin{minipage}{0.6\textwidth}
+    \centering\vspace{2cm}Figure placeholder: put figures/frame.pdf here\vspace{2cm}
+  \end{minipage}}
+  \caption{Conceptual framework.}
+  \label{fig:frame}
+\end{figure}
+
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+
+State what the findings mean, for whom, and under which boundary conditions. Acknowledge limitations briefly.
+
+\section*{Acknowledgements}
+Funding and data sources go here.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

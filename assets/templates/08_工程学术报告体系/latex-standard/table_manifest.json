@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-18T17:25:02.854990+00:00",
+  "latex_dir": ".",
+  "count": 1,
+  "tables": [
+    {
+      "label": "tab:example",
+      "caption": "两组模板配置的检索指标演示对比（合成样例数据）",
+      "kind": "inline",
+      "path": "chapters/ch04-evaluation.tex",
+      "line": 13,
+      "sha256": "07045737a49d10c80d9ec143a9c871145b392d09f907b4e21e6ec724871f244f",
+      "bytes": 1553
+    }
+  ]
+}

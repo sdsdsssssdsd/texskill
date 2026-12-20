@@ -1,0 +1,27 @@
+%  chapters/ch2.tex —— 正文内容片段（含公式、三线表）
+\chapter{研究设计}\label{ch:method}
+\section{数据来源}\label{sec:data}
+样本量、抽样方式、清洗规则写清楚，能对上附录。
+
+\section{变量与模型}
+基准模型为
+\begin{equation}\label{eq:model}
+  Y_i=\beta_0+\beta_1 X_i+\gamma' Z_i+\varepsilon_i .
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \caption{变量定义}
+  \label{tab:vars}
+  \begin{longtblr}[entry=none,label=none]{
+    colspec={Q[l,m,wd=3.0cm]Q[l,m,wd=6.6cm]Q[l,m,wd=2.6cm]},
+    hline{1,Z}={1pt}, hline{2}={0.5pt}, cells={valign=m}, rowhead=1, row{1}={halign=c},
+  }
+    变量 & 定义 & 类型 \\
+    满意度 & 五级李克特量表得分 & 定序 \\
+    使用频率 & 每周使用次数 & 定距 \\
+  \end{longtblr}
+\end{table}
+
+\section{识别策略}
+见 \autoref{tab:vars} 与式 \eqref{eq:model}。

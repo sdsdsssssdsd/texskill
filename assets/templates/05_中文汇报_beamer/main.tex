@@ -1,0 +1,114 @@
+% !TeX program = xelatex
+% ============================================================
+% 模板 05 · 中文汇报幻灯片（ctexbeamer，16:9）
+% 编译：latexmk -xelatex main.tex
+% 换成 4:3：把 aspectratio=169 去掉
+% ============================================================
+\documentclass[10pt,aspectratio=169]{ctexbeamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+\title[短标题]{汇报主标题：一句话说清结论}
+\subtitle{副标题：研究对象与方法}
+\author[张三]{张三\inst{1}}
+\institute[XX大学]{\inst{1} XX 大学 XX 学院}
+\date{2026 年 11 月}
+
+\begin{document}
+
+% ---------- 封面 ----------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------- 目录 ----------
+\begin{frame}{汇报提纲}
+  \tableofcontents
+\end{frame}
+
+\section{研究背景}
+
+\begin{frame}{为什么做这件事}
+  \begin{itemize}
+    \item 现状：一句话 + 一个数字，注明来源年份
+    \item 矛盾：现有做法解决不了什么
+    \item 问题：本文要回答的三个问题
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{block}{核心判断}
+    把所有内容压缩成一句可以被反驳的话。
+  \end{block}
+\end{frame}
+
+\section{研究方法}
+
+\begin{frame}{数据与方法}
+  \begin{itemize}
+    \item 抽样：方式、样本量、有效率
+    \item 测量：核心量表来源与信度
+    \item 方法：\alert{一句话点名主方法}，附一句为什么用它
+  \end{itemize}
+  \vspace{0.5em}
+  \begin{center}
+    \begin{tabular}{lcc}
+      \toprule
+      构念 & 题项数 & Cronbach $\alpha$ \\
+      \midrule
+      感知价值 & 4 & 0.87 \\
+      购买意愿 & 3 & 0.84 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\section{研究结果}
+
+\begin{frame}{主要发现}
+  \begin{enumerate}
+    \item 发现一：系数方向 + 关键数字
+    \item 发现二：群体差异出现在哪里
+    \item 发现三：稳健性是否通过
+  \end{enumerate}
+  \vspace{0.5em}
+  \begin{exampleblock}{一句话结论}
+    用听众能复述的方式重说一遍。
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{图表示例}
+  \begin{figure}
+    \centering
+    \fbox{\begin{minipage}{0.55\textwidth}
+      \centering\vspace{1.4cm}图占位：figures/result.pdf\vspace{1.4cm}
+    \end{minipage}}
+    \caption{主要结果示意}
+  \end{figure}
+  \begin{itemize}
+    \item 图注要能独立读懂：讲清横纵轴、样本量、显著性标记
+  \end{itemize}
+\end{frame}
+
+\section{结论与建议}
+
+\begin{frame}{结论与建议}
+  \begin{itemize}
+    \item 结论：三条，各一句
+    \item 建议：对应三类主体，各一条可执行动作
+    \item 局限：一句，主动交代反而加分
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \centering
+  {\Huge 谢谢\\[0.6em]}
+  {\large 欢迎提问}
+\end{frame}
+
+\end{document}

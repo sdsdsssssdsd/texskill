@@ -1,0 +1,27 @@
+\chapter{轻量报告正文}\label{ch:report}
+
+Lite 模板用一章完成"问题—方法—验证—结论"的闭环：先说清要解决什么，再给出方法与公式，然后用一张表、一张图汇报验证结果，最后给边界与结论。正文只需替换本节与 \texttt{metadata.tex} 即可。
+
+方法上演示一个简化的融合打分：稀疏打分与稠密打分的加权和。稀疏检索的经典形式见文献\cite{robertson2009bm25}，秩级融合的稳健性见文献\cite{cormack2009rrf}。打分定义见式~\eqref{eq:lite}，其中 \(\alpha\) 为权重。
+
+\begin{equation}\label{eq:lite}
+s(q,d) = \alpha \cdot s_{\mathrm{sparse}}(q,d) + (1-\alpha)\cdot s_{\mathrm{dense}}(q,d)
+\end{equation}
+
+验证结果由表~\ref{tab:lite} 与图~\ref{fig:lite} 给出：两组模板配置在合成数据上的演示指标，配置 B 的两项指标高于配置 A。数字仅作版式演示，不构成统计结论；真实项目须报告差值、置信区间与检验结果，并把数字绑定到事实源。
+
+\begin{table}[htbp]
+\centering
+\caption{两组模板配置的演示指标（合成样例数据）}
+\label{tab:lite}
+\input{tables/example-table}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/example-figure.pdf}
+\caption{两组模板配置的 Recall@5 演示对比（合成样例数据）}
+\label{fig:lite}
+\end{figure}
+
+\textbf{结论与边界。}本模板演示了轻量报告的最小闭环：公式可引用、图表可追溯、文献可查。结论的适用范围以项目自身数据为准；合成示例只用于说明版式，不外推到任何真实系统。

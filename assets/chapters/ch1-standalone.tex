@@ -1,0 +1,11 @@
+% !TEX program = xelatex
+%  ch1-standalone.tex —— 单章预览包装（LaTeX 片段不能单独编译，必须套壳）
+%  在本目录跑：xelatex ch1-standalone.tex
+%  版式来自 ../thesis-preamble（与主文件同一份，不会漂移）
+\documentclass[UTF8,zihao=-4,a4paper,twoside,openany]{ctexbook}
+\input{../thesis-preamble}
+\begin{document}
+\mainmatter
+\setcounter{chapter}{0}
+\input{ch1}
+\end{document}
